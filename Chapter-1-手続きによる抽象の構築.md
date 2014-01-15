@@ -68,4 +68,14 @@ b <= 0 のときは
 -> (test 0 (p))
 ....
 ```
-の無限ループとなって出力がない。
+の無限ループとなって出力がない。なおSchemaは出力が無いので作用的順序の模様。
+
+### Q 1.6
+Schemaは作用的順序であり、operandを先に評価する。なので十分な精度の近似値が求まった後も近似計算を続けてしまう。
+```
+(sqrt-iter 3 9)
+-> (new-if (good-enough? 3 9) 3 (sqrt-iter (improve 3 9) 9)))
+-> (new-if #t 3 (sqrt-iter 3 9)))
+-> (new-if #t 3 (new-if (good-enough? 3 9) 3 (sqrt-iter (improve 3 9) 9)))))
+```
+このように無限ループに陥る。
