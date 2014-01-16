@@ -79,3 +79,29 @@ Schemaは作用的順序であり、operandを先に評価する。なので十�
 -> (new-if #t 3 (new-if (good-enough? 3 9) 3 (sqrt-iter (improve 3 9) 9)))))
 ```
 このように無限ループに陥る。
+
+### Q 1.9
+前者は再起的
+```
+(+ 4 5)
+-> (if (= 4 0) 5 (inc (+ (dec 4) 5))))
+-> (inc (+ (dec 4) 5))
+-> (inc (+ 3 5))
+-> (inc (inc (+ 2 5)))
+-> (inc (inc (inc (+ 1 5))))
+-> (inc (inc (inc (inc (+ 0 5)))))
+-> (inc (inc (inc (inc (if (= 0 0) 5 (inc (+ (dec 0) 5))))))))
+-> (inc (inc (inc (inc 5)))
+```
+後者は反復的
+```
+(+ 4 5)
+-> (if (= 4 0) b (+ (dec 4) (inc 5))))
+-> (+ (dec 4) (inc 5))
+-> (+ 3 6)
+-> (+ 2 7)
+-> (+ 1 8)
+-> (+ 0 9)
+-> (if (= 0 0) 9 (+ (dec 0) (inc 9))))
+-> 9
+```
