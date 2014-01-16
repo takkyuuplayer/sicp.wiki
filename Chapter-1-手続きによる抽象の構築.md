@@ -37,6 +37,19 @@ gosh> (* (cond ((> a b) a) ((< a b) b) (else -1)) (+ a 1))
    (* 3 (* (- 6 2) (- 2 7)))
 )
 ```
+
+### Q 1.3
+```scm
+(define (>= a b) (or (> a b) (= a b)))
+
+(define (func a b c)
+  (cond ((and (>= a c) (>= b c)) (+ (* a a) (* b b)))
+        ((and (>= b a) (>= c a)) (+ (* b b) (* c c)))
+        (else (+ (* c c) (* a a)))
+        )
+  )
+```
+
 ### Q 1.4
 b > 0 のときは
 ```
