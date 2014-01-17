@@ -128,6 +128,14 @@ gosh> (sqrt-iter 1 3e100)
 5.859375e97
 ```
 
+### Q 1.8
+`improve`関数を次のように書き換えれば良い。
+```scm
+(define (improve guess x)
+  (/ (+ (/ x (square guess)) (* 2 guess)) 3)
+  )
+```
+
 ### Q 1.9
 前者は再起的
 ```
