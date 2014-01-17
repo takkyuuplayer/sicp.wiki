@@ -107,6 +107,27 @@ Schemaは作用的順序であり、operandを先に評価する。なので十�
 そこでさらなる近似計算を行うことになるが、計算精度104桁以上で取り扱わないと近似誤差が0.001以下になることはない。
 計算精度がそこまで高くない場合、無限ループに陥る
 
+*  ある繰返しから次へのguessの変化に注目し, 変化が予測値に 比べ非常に小さくなった時に止める
+```scm
+(define (good-enough? guess next-guess x)
+  (< (/ (abs (- guess next-guess)) x) 0.001))
+(define (sqrt-iter guess x)
+  (if (good-enough? guess (improve guess x) x)
+    guess
+    (sqrt-iter (improve guess x)
+               x)))
+```
+上の`good-enough?`は非常に小さい数の場合、うまくいく。
+```
+gosh> (sqrt-iter 1e-10 1e-100)
+1.0e-50
+```
+大きな数の場合うまくいかない
+```
+gosh> (sqrt-iter 1 3e100)
+5.859375e97
+```
+
 ### Q 1.9
 前者は再起的
 ```
