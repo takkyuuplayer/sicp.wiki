@@ -187,3 +187,25 @@ A(3,n) = A(2, A(3, n-1)) = 2↑(A(3, n-1)) = 2↑(2↑(A(3, n-2))) = .... = 2↑
 A(k,n) = 2 ↑^k n 
 ```
 よって一般に`A(k,n) = 2 ↑^k n`
+
+Q 1.11
+* 再帰的プロセス
+```scm
+(define (func n)
+  (cond ((< n 3) n)
+        (else (+ (func (- n 1)) (* 2 (func (- n 2))) (* 3 (func (- n 3)))))
+  )
+)
+```
+* 反復的
+```scm
+(define (func n)
+  (define (func-iter a b c count)
+    (if (= count 0)
+      a
+      (func-iter b c (+ (* 3 a) (* 2 b) (* 1 c)) (- count 1))
+      )
+    )
+  (func-iter 0 1 2 n)
+  )
+```
