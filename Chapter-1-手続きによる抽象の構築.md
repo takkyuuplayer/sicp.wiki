@@ -228,3 +228,6 @@ A(k,n) = 2 ↑^k n
         )
   )
 ```
+
+### Q 1.13
+* https://github.com/takkyuuplayer/sicp/blob/master/1-13.pdf
