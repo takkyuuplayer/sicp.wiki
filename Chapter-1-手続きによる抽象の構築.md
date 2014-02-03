@@ -231,3 +231,24 @@ A(k,n) = 2 ↑^k n
 
 ### Q 1.13
 * https://github.com/takkyuuplayer/sicp/blob/master/1-13.pdf
+
+### Q 1.14
+グラフは略
+
+* スペース数のオーダー
+自分の再起元が何かさえ知っていれば計算可能なので、木の深さに等しい。
+よってΘ(a)
+
+* ステップ数のオーダー
+```
+T(a, k) := cc(a, k)のステップ数のオーダーとする。
+
+T(a, 1) = Θ(a)
+T(a, 2) = T(a, 1) + T(a - 5, 2) = T(a, 1) + T(a-5, 1) + T(a-10, 1) = ...
+        = T(a, 1) + T(a-5k, 1) (s.t. 5(k-1) < a <= 5k)
+        = (a/5)Θ(a) = Θ(a^2)
+T(a, 3) = T(a, 2) + T(a - 10, 3) = .... = (a/10)Θ(a^2) = Θ(a^3)
+...
+T(a, 5) = Θ(a^5)
+```
+* [Bill the Lizard: SICP Exercise 1.14: Counting change](http://www.billthelizard.com/2009/12/sicp-exercise-114-counting-change.html)
