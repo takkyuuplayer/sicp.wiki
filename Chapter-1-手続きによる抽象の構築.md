@@ -253,3 +253,13 @@ T(a, 3) = T(a, 2) + T(a - 10, 3) = .... = (a/10)Θ(a^2) = Θ(a^3)
 T(a, 5) = Θ(a^5)
 ```
 * [Bill the Lizard: SICP Exercise 1.14: Counting change](http://www.billthelizard.com/2009/12/sicp-exercise-114-counting-change.html)
+
+### Q 1.30
+```scm
+(define (sum2 term a next b)
+  (define (iter a result)
+    (if (< b a)
+      result
+      (iter (next a) (+ result (term a)))))
+    (iter a 0))
+```
