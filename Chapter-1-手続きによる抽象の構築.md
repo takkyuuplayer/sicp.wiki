@@ -262,9 +262,10 @@ T(a, 5) = Θ(a^5)
       result
       (iter (next a) (+ result (term a)))))
     (iter a 0))
-``
+```
 
 ### Q 1.34
+
 ```scm
 (f f)
 -> (f 2)
