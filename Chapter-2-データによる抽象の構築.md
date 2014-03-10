@@ -24,7 +24,7 @@
 
 ; midpoint
 (define (midpoint-segment s)
-  (cons
+  (make-point
     (/ (+ (x-point (start-segment s)) (x-point (end-segment s))) 2)
     (/ (+ (y-point (start-segment s)) (y-point (end-segment s))) 2)
   ))
