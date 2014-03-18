@@ -55,6 +55,7 @@
   (z (lambda (p q) q)))
 ```
 ### Q 2.4
+
 ```
 (car z)
 -> (car (lambda (m) (m x y)))
@@ -62,7 +63,20 @@
 -> ((lambda (p q) p) x y)
 -> x
 ```
+
 ```scm
 (define (cdr z)
   (z (lambda (p q) q)))
-``scm
+```
+
+### Q 2.5
+
+* cons
+```scm
+(define (cons x y)
+  (* (fast-expt 2 x) (fast-expt 3 y)))
+```
+* car
+    * ↑で作った数字が2で割れる回数
+* cdr
+    * ↑で作った数字が3で割れる回数
