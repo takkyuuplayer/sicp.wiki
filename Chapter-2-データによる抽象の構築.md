@@ -86,12 +86,12 @@
 ```
 (+ a b)
 = (+
-     (lambda (fa) (lambda (xa) (fa (fb (fb ..... (fa xa))))))   .... fa が a回続く
+     (lambda (fa) (lambda (xa) (fa (fb (fb ..... (fa xa))))))   .... fa が a回続く (1)
      (lambda (fb) (lambda (xb) (fb (fb (fb ..... (fb xb))))))   .... fb が b回続く
   )
 = (lambda (f) (lambda (x) (f (f (f ... (f x))))))    .... fがa+b回続く
 ```
-より、`fa = fb = f`, `xa = (fb (fb (fb ..... (fb xb))))`, `xb = x`を代入するような定義になる。
+より、(1)に対し`fa = f`, `xa = (fb (fb (fb ..... (fb xb))))`, `xb = x`を代入するような定義になる。
 ```scm
 (define (+ a b)
   (lambda (f) (lambda (x) ((a f) ((b f) x))))
