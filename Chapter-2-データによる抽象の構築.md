@@ -42,3 +42,16 @@
 (define seg (make-segment p1 p2))
 (print-point (midpoint-segment seg))
 ```
+
+# Q 2.4
+```
+(car z)
+-> (car (lambda (m) (m x y)))
+-> ((lambda (m) (m x y)) (lambda (p q) p))
+-> ((lambda (p q) p) x y)
+-> x
+```
+```scm
+(define (cdr z)
+  (z (lambda (p q) q)))
+``scm
