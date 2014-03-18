@@ -43,7 +43,18 @@
 (print-point (midpoint-segment seg))
 ```
 
-# Q 2.4
+### Q 2.3
+```scm
+(car z)
+-> (car (lambda (m) (m x y)))
+-> ((lambda (m) (m x y)) (lambda (p q) p))
+-> ((lambda (p q) p) x y)
+-> x
+
+(define (cdr z)
+  (z (lambda (p q) q)))
+```
+### Q 2.4
 ```
 (car z)
 -> (car (lambda (m) (m x y)))
