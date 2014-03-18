@@ -80,3 +80,19 @@
     * ↑で作った数字が2で割れる回数
 * cdr
     * ↑で作った数字が3で割れる回数
+
+### Q 2.6
+
+```
+(+ a b)
+= (+
+     (lambda (fa) (lambda (xa) (fa (fb (fb ..... (fa xa))))))   .... fa が a回続く
+     (lambda (fb) (lambda (xb) (fb (fb (fb ..... (fb xb))))))   .... fb が b回続く
+  )
+= (lambda (f) (lambda (x) (f (f (f ... (f x))))))    .... fがa+b回続く
+```
+より、`fa = fb = f`, `xa = (fb (fb (fb ..... (fb xb))))`, `xb = x`を代入するような定義になる。
+```scm
+(define (+ a b)
+  (lambda (f) (lambda (x) ((a f) ((b f) x))))
+```
