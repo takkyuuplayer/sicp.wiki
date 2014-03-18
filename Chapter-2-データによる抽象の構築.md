@@ -86,7 +86,7 @@
 ```
 (+ a b)
 = (+
-     (lambda (fa) (lambda (xa) (fa (fb (fb ..... (fa xa))))))   .... fa が a回続く (1)
+     (lambda (fa) (lambda (xa) (fa (fa (fa ..... (fa xa))))))   .... fa が a回続く (1)
      (lambda (fb) (lambda (xb) (fb (fb (fb ..... (fb xb))))))   .... fb が b回続く
   )
 = (lambda (f) (lambda (x) (f (f (f ... (f x))))))    .... fがa+b回続く
