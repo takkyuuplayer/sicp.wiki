@@ -96,3 +96,12 @@
 (define (+ a b)
   (lambda (f) (lambda (x) ((a f) ((b f) x))))
 ```
+
+### Q 2.7
+
+```scm
+(define (upper-bound x)
+  (max (car x) (cdr x)))
+(define (lower-bound x)
+  (min (car x) (cdr x)))
+```
