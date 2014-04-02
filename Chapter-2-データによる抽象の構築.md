@@ -105,3 +105,13 @@
 (define (lower-bound x)
   (min (car x) (cdr x)))
 ```
+
+### Q 2.8
+2つの区間をA, Bとして `A - B = {a-b| a ∈ A, b ∈ B}` と考えられる。
+```scm
+(define (sub-interval A B)
+  (let ((upper (- (upper-bound A) (lower-bound B)))
+        (lower (- (lower-bound A) (upper-bound B))))
+       (make-interval upper lower)
+  ))
+```
