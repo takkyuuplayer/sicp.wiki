@@ -146,3 +146,36 @@ max(AB)-min(AB) = max(c_a*y+c_b*x+xy)-min(c_a*y+c_b*x+xy)
 
 (print (div-interval A B))
 ```
+
+### Q 2.11
+9パターンは全部で下記
+```
+[+, +]*[+, +] -> [+, +]
+[+, +]*[-, +] -> [-, +]
+[+, +]*[-, -] -> [-, -]
+[-, +]*[+, +] -> [-, +]
+[-, +]*[-, +] -> [-, +]
+[-, +]*[-, -] -> [-, +]
+[-, -]*[+, +] -> [-, -]
+[-, -]*[-, +] -> [-, +]
+[-, -]*[-, -] -> [+, +]
+```
+```scm
+(define (mul-interval2 x y)
+  (let ((xl (lower-bound x))
+        (xu (upper-bound x))
+        (yl (lower-bound y))
+        (yu (upper-bound y)))
+  (cond ((and (<= 0 xl) (<= 0 yl))          (make-interval (* xl yl) (* xu yu)))
+        ((and (<= 0 xl) (< yl 0) (<= 0 yu)) (make-interval (* xu yl) (* xu yu)))
+        ((and (<= 0 xl) (< yu 0))           (make-interval (* xu yl) (* xl yu)))
+        ((and (< xl 0) (<= 0 xu) (<= 0 yl)) (make-interval (* xl yu) (* xu yu)))
+        ((and (< xl 0) (<= 0 xu) (< yl 0) (<= 0 yu))
+            (make-interval (min (* xu yl) (* xl yu)) (max (* xl yl) (* xu yu))))
+        ((and (< xl 0) (<= 0 xu) (< yu 0))  (make-interval (* xu yl) (* xl yl)))
+        ((and (< xu 0) (<= 0 yl))           (make-interval (* xl yu) (* xu yl)))
+        ((and (< xu 0) (< yl 0) (<= 0 yu))  (make-interval (* xl yu) (* xl yl)))
+        ((and (< xu 0) (< yu 0))            (make-interval (* xl yl) (* xu yu)))
+  )))
+```
+
