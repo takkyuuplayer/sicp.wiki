@@ -132,3 +132,17 @@ max(AB)-min(AB) = max(c_a*y+c_b*x+xy)-min(c_a*y+c_b*x+xy)
 よりABの幅は中央値にも依存する。割り算も同様の計算をすれば中央値に依存することが分かる。
 
 ### Q 2.10
+```scm
+(define (div-interval x y)
+  (if (and (<= (lower-bound y) 0) (<= 0 (upper-bound y)))
+      "error"
+      (mul-interval x
+                (make-interval (/ 1.0 (upper-bound y))
+                               (/ 1.0 (lower-bound y))))
+  ))
+
+(define A (make-interval 3 5))
+(define B (make-interval 1 -2))
+
+(print (div-interval A B))
+```
