@@ -179,3 +179,13 @@ max(AB)-min(AB) = max(c_a*y+c_b*x+xy)-min(c_a*y+c_b*x+xy)
   )))
 ```
 
+### Q 2.12
+```scm
+(define (make-center-percent c p)
+  (make-interval (- c (* c p)) (+ c (* c p))
+  ))
+
+(define (percent A)
+  (/ (- (upper-bound A) (center A)) (center A))
+  )
+```
