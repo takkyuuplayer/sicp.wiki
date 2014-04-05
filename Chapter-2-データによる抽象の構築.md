@@ -117,9 +117,18 @@
 ```
 
 ### Q 2.9
-区間Aの中央値をc_a, 幅をw_aで表す時、 `A={c_a+x| abs(x) < w_a }`と書ける。
+区間Aの中央値をc_a, 幅をw_aで表す時、 `A={c_a+x| abs(x) <= w_a }`と書ける。
 ```
-A±B = {(c_a+x)±(c_b+y) | abs(x) < w_a, abs(y) < w_b}
-    = {(c_a±c_b) + (x±y) | abs(x) < w_a, abs(y) < w_b}
+A±B = {(c_a+x)±(c_b+y) | abs(x) <= w_a, abs(y) <= w_b}
+    = {(c_a±c_b) + (x±y) | abs(x) <= w_a, abs(y) <= w_b}
+max(A±B) - min(A±B) = max(x±y) -min(x±y) = 2(abs(w_a)+abs(w_b))
 ```
-より A±B の幅は `abs(w_a)+abs(w_b)`と、A,Bの幅だけで書ける。
+より A±B の幅はA,Bの幅だけで書ける。
+
+```
+AB = {(c_a+x)(c_b+y) | abs(x) <= w_a, abs(y) <= w_b}
+max(AB)-min(AB) = max(c_a*y+c_b*x+xy)-min(c_a*y+c_b*x+xy)
+```
+よりABの幅は中央値にも依存する。割り算も同様の計算をすれば中央値に依存することが分かる。
+
+### Q 2.10
