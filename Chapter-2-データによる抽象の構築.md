@@ -208,3 +208,18 @@ e.g.)
 (define AB (mul-interval A B))
 (print (percent AB)) ; 0.005999970000150005
 ```
+
+### Q 2.14
+```scm
+(define A (make-center-percent 100 0.001))
+(define B (make-center-percent 200 0.5))
+
+(print (center  (par1 A A))) ; 50.000200000199996
+(print (percent (par1 A A))) ; 0.0029999920000238554
+(print (center  (par2 A A))) ; 50.0
+(print (percent (par2 A A))) ; 9.999999999999432e-4
+(print (center  (par1 A B))) ; 87.59693518341275
+(print (percent (par1 A B))) ; 0.7149585455442347
+(print (center  (par2 A B))) ; 62.515611717380814
+(print (percent (par2 A B))) ; 0.20059988023995204
+```
