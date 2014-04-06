@@ -189,3 +189,13 @@ max(AB)-min(AB) = max(c_a*y+c_b*x+xy)-min(c_a*y+c_b*x+xy)
   (/ (- (upper-bound A) (center A)) (center A))
   )
 ```
+
+### Q 2.13
+`A={a+x | abs(x) <= a*p, p << 1}`, `B={b+y | abs(y) <= b*q, q << 1}`のとき
+
+```
+AB = {(a+x)(b+y) | abs(x) <= a*p, p << 1, abs(y) <= b*q, q << 1}
+   = [ab(1-p)(1-q), ab(1+p)(1+q)]
+   = ab * {(1+pq) + z | abs(z) <= p+q }
+```
+ここで pq は 1 に比べて無視できるので、相対誤差は近似的に`p+q`
