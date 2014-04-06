@@ -199,3 +199,12 @@ AB = {(a+x)(b+y) | abs(x) <= a*p, p << 1, abs(y) <= b*q, q << 1}
    = ab * {(1+pq) + z | abs(z) <= p+q }
 ```
 ここで pq は 1 に比べて無視できるので、相対誤差は近似的に`p+q`
+
+e.g.)
+```scm
+(define A (make-center-percent 1 0.001))
+(define B (make-center-percent 2 0.005))
+
+(define AB (mul-interval A B))
+(print (percent AB)) ; 0.005999970000150005
+```
