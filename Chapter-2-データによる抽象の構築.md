@@ -245,6 +245,6 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 のように、同種の不定量が複数回現れないように近似計算をすることは可能かもしれないが、一般の関数の最大・最小をコンピュータで厳密に求めることはできない。
 
 * 参考
-** [SICP 2.16 interval-arithmetic (scheme)](http://stackoverflow.com/questions/14130878/sicp-2-16-interval-arithmetic-scheme)
-** [区間演算](http://yebisu.cc.kyushu-u.ac.jp/~watanabe/LECTURE/INA/04.pdf)
+    * [SICP 2.16 interval-arithmetic (scheme)](http://stackoverflow.com/questions/14130878/sicp-2-16-interval-arithmetic-scheme)
+    * [区間演算](http://yebisu.cc.kyushu-u.ac.jp/~watanabe/LECTURE/INA/04.pdf)
 
