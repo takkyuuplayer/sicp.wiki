@@ -248,3 +248,89 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
     * [SICP 2.16 interval-arithmetic (scheme)](http://stackoverflow.com/questions/14130878/sicp-2-16-interval-arithmetic-scheme)
     * [区間演算](http://yebisu.cc.kyushu-u.ac.jp/~watanabe/LECTURE/INA/04.pdf)
 
+### Q 2.17
+```scm
+(define (last-pair list1)
+  (if (null? (cdr list1))
+    (car list1)
+    (last-pair (cdr list1)
+               )))
+
+(print (last-pair (list 23 72 149 34)))
+```
+
+### Q 2.18
+
+```scm
+(define (ignore-last list2)
+  (if (= (length list2) 1)
+    (list)
+    (cons (car list2) (ignore-last (cdr list2)))
+    ))
+
+(define (my-reverse list1)
+  (cons (last-pair list1)
+        (if (= (length list1) 1)
+          (cdr list1)
+          (my-reverse (ignore-last list1))
+          )))
+
+(print (ignore-last (list 1 4 9 16 25)))
+(print (my-reverse (list 1 4 9 16 25)))
+```
+
+別解
+```scm
+(define (my-reverse-with-append list1)
+  (if (null? list1)
+    (list)
+    (append (my-reverse-with-append (cdr list1)) (list (car list1)))
+    ))
+
+(print (my-reverse-with-append (list 1 4 9 16 25)))
+```
+
+### Q 2.19
+```scm
+(define (cc amount coin-values)
+  (cond ((= amount 0) 1)
+        ((or (< amount 0) (no-more? coin-values)) 0)
+        (else
+          (+ (cc amount
+                 (except-first-denomination coin-values))
+             (cc (- amount
+                    (first-denomination coin-values))
+                 coin-values)))))
+
+(define us-coins (list 25 10 5 1 50))
+(define uk-coins (list 100 50 20 10 5 2 1 0.5))
+
+(define (first-denomination coins)
+    (car coins))
+(define (except-first-denomination coins)
+    (cdr coins))
+(define (no-more? coins)
+    (null? coins))
+
+(print (cc 100 us-coins))
+(print (cc 100 uk-coins))
+```
+
+### Q 2.20
+
+```scm
+(define (same-parity first . vals)
+  (define (same-parity2 first list-val)
+    (if (null? list-val)
+      (list)
+      (let ((parity (remainder first 2)))
+        (if (= parity (remainder (car list-val) 2))
+          (cons (car list-val) (same-parity2 first (cdr list-val)))
+          (same-parity2 first (cdr list-val))))
+      ))
+  (cons first (same-parity2 first vals))
+  )
+
+(print (same-parity 1 2 3 4 5 6 7)) ; (1 3 5 7)
+(print (same-parity 2 3 4 5 6 7)) ; (2 4 6)
+```
