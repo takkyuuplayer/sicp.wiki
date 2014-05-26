@@ -334,3 +334,51 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 (print (same-parity 1 2 3 4 5 6 7)) ; (1 3 5 7)
 (print (same-parity 2 3 4 5 6 7)) ; (2 4 6)
 ```
+
+### Q 2.21
+
+```scm
+(define (square-list items)
+  (if (null? items)
+    ()
+    (cons (* (car items) (car items))
+          (square-list (cdr items)))
+    ))
+
+(print (square-list (list 1 2 3 4)))
+
+(define (square-list items)
+  (map (lambda (x) (* x x))
+       items))
+
+(print (square-list (list 1 2 3 4)))
+```
+
+### Q 2.22
+
+```
+(square-list (list 1 2 3 4) nil)
+-> (square-list (list 2 3 4) (cons 1 nil))
+-> (square-list (list 3 4) (cons 4 (cons 1 nil)))
+```
+のように、前に追加されていく。
+
+```
+(square-list (list 1 2 3 4) nil)
+-> (square-list (list 2 3 4) (cons nil 1))
+-> (square-list (list 3 4) (cons (cons nil 1) 4))
+```
+のように、前側が`cons`の入れ子になる。`list`は後ろ側。
+
+### Q 2.23
+
+```scm
+(define (my-for-each func items)
+  (if (null? items)
+    ()
+    ((lambda () (func (car items)) (my-for-each func (cdr items))))
+  ))
+
+(print (my-for-each (lambda (x) (newline) (display x))
+             (list 57 321 81)))
+```
