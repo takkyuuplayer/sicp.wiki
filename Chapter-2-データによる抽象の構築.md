@@ -382,3 +382,32 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 (print (my-for-each (lambda (x) (newline) (display x))
              (list 57 321 81)))
 ```
+
+### Q 2.24
+```scm
+(print (list 1 (list 2 (list 3 4)))) ; (1 (2 (3 4)))
+```
+### Q 2.25
+```scm
+(define items (list 1 3 (list 5 7) 9))
+(print items)
+(print (car (cdr (car (cdr (cdr items))))))
+
+(define items (list (list 7)))
+(print items)
+(print (car (car items)))
+
+(define items (list 1 (list 2 (list 3 (list 4 (list 5 (list 6 7)))))))
+(print items)
+(print (car (cdr (cadr (cadr (cadr (cadr (cadr items))))))))
+```
+### Q 2.26
+
+```scm
+(define x (list 1 2 3))
+(define y (list 4 5 6))
+(append x y) ; (1 2 3 4 5 6)
+(cons x y)   ; ((1 2 3) 4 5 6) 
+(list x y)   ; ((1 2 3) (4 5 6)) 
+```
+`(cons 1 x) -> (1 2 3 4)`だから、`1=y`が代入された形。
