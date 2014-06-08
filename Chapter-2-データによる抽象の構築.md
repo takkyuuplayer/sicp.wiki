@@ -411,3 +411,22 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 (list x y)   ; ((1 2 3) (4 5 6)) 
 ```
 `(cons 1 x) -> (1 2 3 4)`だから、`1=y`が代入された形。
+
+### Q 2.27
+```scm
+(define (my-reverse-with-append list1)
+  (if (null? list1)
+    (list)
+    (append (my-reverse-with-append (cdr list1)) (list (car list1)))
+    ))
+
+(define (deep-reverse items)
+  (if (pair? items)
+    (append (map my-reverse-with-append (cdr items))
+          (list (my-reverse-with-append (car items))))
+    items
+    ))
+
+(define x (list (list 1 2) (list 3 4)))
+(print (deep-reverse x))
+```
