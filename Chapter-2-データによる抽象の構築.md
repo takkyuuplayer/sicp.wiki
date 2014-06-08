@@ -430,3 +430,19 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 (define x (list (list 1 2) (list 3 4)))
 (print (deep-reverse x))
 ```
+
+### Q 2.28
+```scm
+(define (fringe tree)
+  (if (pair? tree)
+    (let ((fcar (fringe (car tree)))
+          (fcdr (fringe (cdr tree))))
+        (append (if (pair? fcar) fcar (list fcar))
+            fcdr ))
+    tree
+    ))
+
+(define x (list (list 1 2) (list 3 4 (list 5 6))))
+(print (fringe x))
+(print (fringe (list x x)))
+```
