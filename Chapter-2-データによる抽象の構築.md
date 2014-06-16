@@ -446,3 +446,93 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 (print (fringe x))
 (print (fringe (list x x)))
 ```
+
+### Q 2.29
+
+```scm
+(define (make-mobile left right)
+    (list left right))
+(define (make-branch length structure)
+    (list length structure))
+
+(define mob
+    (make-mobile
+      (make-branch 4 (make-mobile
+                       (make-branch 2 5)
+                       (make-branch 5 2)))
+      (make-branch 7 (make-mobile (make-branch 3 1)
+                                  (make-branch 2 3)))
+      ))
+
+; a)
+(define (left-branch mobile)
+  (car mobile))
+(define (right-branch mobile)
+  (car (cdr mobile)))
+(define (branch-length branch)
+  (car branch))
+(define (branch-structure branch)
+  (car (cdr branch)))
+
+(print (left-branch mob))
+(print (right-branch mob))
+(print (branch-length (left-branch mob)))
+(print (branch-structure (left-branch mob)))
+
+; b)
+(define (branch-weight branch)
+  (if (pair? (branch-structure branch))
+    (total-weight (branch-structure branch))
+    (branch-structure branch)))
+(define (total-weight mobile)
+  (+ (branch-weight (left-branch  mobile))
+     (branch-weight (right-branch mobile))
+  ))
+
+(print (total-weight mob))
+
+; c)
+(define (balanced? mobile)
+  (define (torque branch)
+    (* (branch-length branch) (branch-weight branch)))
+  (if (pair? mobile)
+    (let ((left (left-branch mobile)) (right (right-branch mobile)))
+        (and (= (torque left) (torque right))
+             (balanced? (branch-structure left))
+             (balanced? (branch-structure right))))
+    #t
+    ))
+
+(print (balanced? mob))
+(define mob
+    (make-mobile
+      (make-branch 4 (make-mobile
+                       (make-branch 1 1)
+                       (make-branch 1 1)))
+      (make-branch 2 (make-mobile (make-branch 1 2)
+                                  (make-branch 1 2)))
+      ))
+(print (total-weight mob))
+(print (balanced? mob))
+
+; d)
+(define (make-mobile left right)
+  (cons left right))
+(define (make-branch length structure)
+    (cons length structure))
+(define (right-branch mobile)
+  (cdr mobile))
+(define (branch-structure branch)
+  (cdr branch))
+
+(define mob
+    (make-mobile
+      (make-branch 4 (make-mobile
+                       (make-branch 1 1)
+                       (make-branch 1 1)))
+      (make-branch 2 (make-mobile (make-branch 1 2)
+                                  (make-branch 1 2)))
+      ))
+(print (total-weight mob))
+(print (balanced? mob))
+```
