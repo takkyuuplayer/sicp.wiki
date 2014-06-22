@@ -587,3 +587,21 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
                (list 2 (list 3 4) 5)
                (list 6 7))))
 ```
+
+### Q 3.32
+
+```scm
+(define (subsets s)
+  (if (null? s)
+    (list ()) 
+    (let ((rest (subsets (cdr s))))
+      (if (pair? rest)
+        (append rest (map (lambda (x) (append (list (car s)) x)) rest))
+        (car s)
+        )
+        )))
+
+(print (subsets (list 1 2 3)))
+```
+`冪集合(A) = {a, φ} × 冪集合(A\{a})`より。 (×は直積)
+`rest = φ × 冪集合`, `map = {a} × 冪集合` に相当。
