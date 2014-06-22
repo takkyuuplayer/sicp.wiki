@@ -536,3 +536,54 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 (print (total-weight mob))
 (print (balanced? mob))
 ```
+
+### Q 2.30
+```scm
+; 2.21 を元に pair? のロジック追加
+(define (square-tree items)
+  (if (null? items)
+    ()
+    (let ((first (car items))
+          (rest  (cdr items)))
+      (if (pair? first)
+        (append (list (square-tree first)) (square-tree rest))
+        (append (list (* first first)) (square-tree rest))
+    ))))
+
+(print (square-tree
+         (list 1
+               (list 2 (list 3 4) 5)
+               (list 6 7))))
+
+(define (square-tree items)
+  (map (lambda (x)
+         (if (pair? x)
+           (square-tree x)
+           (* x x)
+           ))
+         items))
+
+(print (square-tree
+         (list 1
+               (list 2 (list 3 4) 5)
+               (list 6 7))))
+```
+
+### Q 2.31
+
+```scm
+(define (tree-map func items)
+  (map (lambda (x)
+         (if (pair? x)
+           (tree-map func x)
+           (func x)
+           ))
+         items))
+(define (square-tree items)
+  (tree-map (lambda (x) (* x x)) items)
+  )
+(print (square-tree
+         (list 1
+               (list 2 (list 3 4) 5)
+               (list 6 7))))
+```
