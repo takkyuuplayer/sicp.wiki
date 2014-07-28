@@ -626,11 +626,11 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 
 ### Q 3.35
 ```scm
-(define (count-leaves x)                   
-  (cond ((null? x) 0)                      
-        ((not (pair? x)) 1)                
-        (else (+ (count-leaves (car x))    
-                 (count-leaves (cdr x))))))
+(define (count-leave sequence)                            
+  (accumulate (lambda (x memo)                            
+                (+ (if (pair? x) (count-leave x) 1) memo))
+              0                                           
+              (map (lambda (x) x) sequence)
 ```
 
 ### Q 3.36
