@@ -605,3 +605,39 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 ```
 `冪集合(A) = {a, φ} × 冪集合(A\{a})`より。 (×は直積)
 `rest = φ × 冪集合`, `map = {a} × 冪集合` に相当。
+
+### Q 3.33
+```scm
+(define (my-append seq1 seq2)                    
+     (accumulate cons seq1 seq2))                
+                                                 
+(define (my-length sequence)                     
+  (accumulate (lambda (x y) (+ 1 y)) 0 sequence))
+```
+
+### Q 3.34
+```scm
+(define (horner-eval x coefficient-sequence)      
+  (accumulate (lambda (this-coeff higher-terms)   
+                (+ this-coeff (* x higher-terms)))
+              0                                   
+              coefficient-sequence))
+```
+
+### Q 3.35
+```scm
+(define (count-leaves x)                   
+  (cond ((null? x) 0)                      
+        ((not (pair? x)) 1)                
+        (else (+ (count-leaves (car x))    
+                 (count-leaves (cdr x))))))
+```
+
+### Q 3.36
+```scm
+(define (accumulate-n op init seqs)               
+  (if (null? (car seqs))                          
+    (list)                                        
+    (cons (accumulate op init (map car seqs))     
+          (accumulate-n op init (map cdr seqs)))))
+```
