@@ -588,7 +588,7 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
                (list 6 7))))
 ```
 
-### Q 3.32
+### Q 2.32
 
 ```scm
 (define (subsets s)
@@ -606,7 +606,7 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
 `冪集合(A) = {a, φ} × 冪集合(A\{a})`より。 (×は直積)
 `rest = φ × 冪集合`, `map = {a} × 冪集合` に相当。
 
-### Q 3.33
+### Q 2.33
 ```scm
 (define (my-append seq1 seq2)                    
      (accumulate cons seq1 seq2))                
@@ -615,7 +615,7 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
   (accumulate (lambda (x y) (+ 1 y)) 0 sequence))
 ```
 
-### Q 3.34
+### Q 2.34
 ```scm
 (define (horner-eval x coefficient-sequence)      
   (accumulate (lambda (this-coeff higher-terms)   
@@ -624,7 +624,7 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
               coefficient-sequence))
 ```
 
-### Q 3.35
+### Q 2.35
 ```scm
 (define (count-leave sequence)                            
   (accumulate (lambda (x memo)                            
@@ -633,11 +633,52 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
               (map (lambda (x) x) sequence)
 ```
 
-### Q 3.36
+### Q 2.36
 ```scm
 (define (accumulate-n op init seqs)               
   (if (null? (car seqs))                          
     (list)                                        
     (cons (accumulate op init (map car seqs))     
           (accumulate-n op init (map cdr seqs)))))
+```
+
+### Q 2.42
+```scm
+(define (adjoin-position row col rest)
+  (append rest (list (list row col))))
+
+(define (getK k l)
+    (if (< k 2) (car l) (getK (- k 1) (cdr l))))
+(define (getUntilK k l)
+    (if (> k 1) (cons (car l) (getUntilK (- k 1) (cdr l))) ()))
+(define (non-safe? position1 position2)
+  (let ((row1 (car position1))
+        (col1 (cadr position1))
+        (row2 (car position2))
+        (col2 (cadr position2)))
+    (or (= row1 row2)
+        (= (- row2 row1) (- col2 col1))
+        (= (- row2 row1) (- col1 col2))
+      )
+    ))
+(define (safe? k positions)
+  (let
+    ((last (getK k positions)) (rest (getUntilK k positions)))
+    (= 0 (length (filter (lambda (position) (non-safe? last position)) rest)))
+    ))
+
+(define sample-roq (list (list 2 1) (list 4 2) (list 1 3)))
+(define p1 (adjoin-position 1 4 sample-roq))
+(define p2 (adjoin-position 2 4 sample-roq))
+(define p3 (adjoin-position 3 4 sample-roq))
+(define p4 (adjoin-position 4 4 sample-roq))
+
+(print (safe? 4 p1))
+(print (safe? 4 p2))
+(print (safe? 4 p3))
+(print (safe? 4 p4))
+
+(define empty-board ())
+(print (queens 4))
+(print (length (queens 6)))
 ```
