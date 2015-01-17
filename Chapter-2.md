@@ -43,7 +43,7 @@
   抽象データがどう構成されているかとは独立に定義される。
 : e.g.) numer, denom
 
-### 2.1.1 例: 有理数の算術演算 
+### 2.1.1 例: 有理数の算術演算
 
 **希望的思考 (wishful thinking)**
 : 合成の戦略。選択子や構成子が使えるものと仮定して, それらを使った演算を定義する。
@@ -51,6 +51,15 @@
 **対 (pair)**
 : Schemeに置いては構成子 `cons` と 選択子 `car`, `cdr` によって実装される合成データ。
 
-### 2.1.2 抽象の壁 
+### 2.1.2 抽象の壁
 
-![抽象の壁概念図](https://raw.githubusercontent.com/takkyuuplayer/sicp/master/img/2.1.3-001.png)
+![alt text](https://raw.githubusercontent.com/takkyuuplayer/sicp/master/img/2.1.3-001.png)
+
+### 2.1.3 データとはなにか？
+
+**データ (data)**
+: 選択子 + 構成子 + 2つの演算子を有効な表現とするために満たすべき条件
+
+**メッセージパッシング (message passing)**
+: データを手続きとして表現するプログラミングの流儀。
+  手続きをオブジェクトとして操作することで、合成データを表現する能力を提供する。
