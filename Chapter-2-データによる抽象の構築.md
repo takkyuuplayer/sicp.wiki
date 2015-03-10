@@ -149,17 +149,6 @@ par2 = { 1/(1/(r_1+x) + 1/r_2+y)) | abs(x) <= w_1, abs(y) <= w_2 }
     * [SICP 2.16 interval-arithmetic (scheme)](http://stackoverflow.com/questions/14130878/sicp-2-16-interval-arithmetic-scheme)
     * [区間演算](http://yebisu.cc.kyushu-u.ac.jp/~watanabe/LECTURE/INA/04.pdf)
 
-### Q 2.17
-```scm
-(define (last-pair list1)
-  (if (null? (cdr list1))
-    (car list1)
-    (last-pair (cdr list1)
-               )))
-
-(print (last-pair (list 23 72 149 34)))
-```
-
 ### Q 2.18
 
 ```scm
