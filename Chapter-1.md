@@ -58,7 +58,23 @@
 :computer: `define`: 評価規則外。変数名に値を対応付けるだけ。組み合わせではない。
 
 ### 1.1.4 合成手続き
+
+**手続き定義(procedure definitions)**
+: 抽象化技法の１つ
+: 合成演算に名前を対応づけられる i.e. **合成手続き(compound procedure)**
+  
 ### 1.1.5 手続き作用の置換えモデル
+
+**置換えモデル(substitution model)**
+: operator, operand を定義により置き換えていく計算手法。
+: 評価プロセスを形式的に考える第一歩
+
+**正規順序の評価 (normal-order evaluation)**
+: operator を先に評価し、 operandoはその値が必要になるまでを評価しない評価方法
+
+**作用的順序の評価(applicative-order evaluation)**
+: operand, operatorを評価し, 作用させる方法
+
 ### 1.1.6 条件式と述語
 ### 1.1.7 例: Newton法による平方根
 ### 1.1.8 ブラックボックス抽象としての手続き
