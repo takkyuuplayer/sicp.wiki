@@ -74,7 +74,7 @@
 
 ### 1.1.6 条件式と述語
 
-** :computer: 場合分け(case analysis)構文**
+:computer: **場合分け(case analysis)構文**
   ```scm
   (cond
     (predicate-1 consequent-expression-1) ; 節-1(clauses)
