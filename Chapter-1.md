@@ -49,9 +49,6 @@
 **木構造のため込み (tree accumulation)**
 : 評価規則の「値が上方へ湧き出す」形ようなもの。
 
-**``**
-: 
-
 **特殊形式(special forms)**
 : 一般的評価規則の例外
 
@@ -76,7 +73,16 @@
 : operand, operatorを評価し, 作用させる方法
 
 ### 1.1.6 条件式と述語
-### 1.1.7 例: Newton法による平方根
+
+** :computer: 場合分け(case analysis)構文**
+  ```scm
+  (cond
+    (predicate-1 consequent-expression-1) ; 節-1(clauses)
+    (predicate-2 consequent-expression-2) ; 節-2(clauses)
+    (predicate-3 consequent-expression-3) ; 節-3(clauses)
+  )
+  ```
+  
 ### 1.1.8 ブラックボックス抽象としての手続き
 
 ## 1.2 手続きとその生成するプロセス
