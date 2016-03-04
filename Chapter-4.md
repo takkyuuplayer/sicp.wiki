@@ -29,8 +29,22 @@
 : 引数は式と環境 `(eval equation environment)`
 : 式を分類して評価を振り分ける
 
+example
+
+```
+(define ex '(+ 1 1 1))
+(print ex)                                  ; (+ 1 1 1)
+(print (eval ex (interaction-environment))) ; 3
+```
+
 **apply**
 : 引数は手続きと手続きを作用させる引数 `(apply func args...)`
+
+e.g.
+
+```
+(print (apply + (list 1 1 1)))              ; 3
+```
 
 ### 4.1.2 式の表現 
 ### 4.1.3 評価器のデータ構造 
