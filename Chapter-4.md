@@ -28,13 +28,13 @@
 **eval**
 : 引数は式と環境 `(eval equation environment)`
 : 式を分類して評価を振り分ける
-```
+```scm
 (eval '(+ 1 1 1) (interaction-environment)) ; 3
 ```
 
 **apply**
 : 引数は手続きと手続きを作用させる引数 `(apply func args...)`
-```
+```scm
 (apply + (list 1 1 1))              ; 3
 ```
 
