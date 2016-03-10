@@ -40,7 +40,7 @@
 
 ### 4.1.2 式の表現
 
-** 導出された式 (derived expressions)**
+**導出された式 (derived expressions)**
 : 構文変換を行うように実装した式
 : e.g.) cond -> if
 : e.g.) let -> lambda
